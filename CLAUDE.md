@@ -26,13 +26,3 @@ Accueil, Cabinet / Avocat, Domaines d'intervention, Honoraires, Contact, Mention
 
 ## Suivi
 Décisions et prochaine étape : SUIVI.md
-
-## 3. SUIVI.md (à la racine du dépôt)
-
-# Suivi – template avocat
-
-## Décisions
-- 01/12/2026 : niche = cabinet d'avocat. Vente sur Gumroad après SIRET (RDV France Travail le 09/12).
-
-## Prochaine action
-Choisir une direction de design parmi 2 ou 3 propositions.
