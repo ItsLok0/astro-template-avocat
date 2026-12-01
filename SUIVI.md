@@ -16,5 +16,28 @@
 - B. Moderne chaleureux (vert sapin / blanc cassé / terracotta ; Fraunces + Inter).
 - Variantes de maquette 2 (portrait + cartes, sauf les cartes reprises), 3 (code annoté) et 4 (parcours clair, sauf les repères UX repris) : non retenues telles quelles.
 
+## Plan validé (01/12/2026) : 13 PR
+Détail et checklists de vérification de chaque PR : `docs/PLAN-PR.md`. Chaque PR s'ouvre avec sa checklist dans la description ; Pierre la coche, merge, puis on lance l'étape « Ensuite ».
+
+| PR | Contenu | Modèle | Ensuite |
+|----|---------|--------|---------|
+| 1 | Init Astro + TypeScript | Sonnet | PR 2 |
+| 2 | Design tokens et polices | Sonnet | PR 3 |
+| 3 | Layout de base, lien d'évitement | Sonnet | PR 4 |
+| 4 | Barre du haut et en-tête | Sonnet | PR 5 |
+| 5 | Pied de page et barre mobile | Sonnet | PR 6 |
+| 6 | Réglages du site et contenu fictif | Sonnet | PR 7 |
+| 7 | Collections de contenu | Sonnet | PR 8 |
+| 8 | Accueil, partie haute | Sonnet | PR 9 |
+| 9 | Accueil, partie basse | Sonnet | PR 10 |
+| 10 | Pages Cabinet et Domaines | Sonnet | PR 11 |
+| 11 | Honoraires, Contact, Mentions légales | Sonnet | PR 12 |
+| 12 | TinaCMS | Opus | PR 13 |
+| 13 | Finitions et livraison | Sonnet | Packaging Gumroad, après le SIRET |
+
+## Avancement
+- [x] Design (PR #2)
+- [ ] PR 1 à 13
+
 ## Prochaine action
-PR suivante = initialisation Astro + TinaCMS + layout de base (en-tête, barre du haut, pied de page) selon la variante 5. Modèle proposé : Sonnet, en attente de validation de Pierre. Rien n'est codé tant qu'il n'a pas validé.
+PR 1 : init Astro + TypeScript. Modèle : Sonnet, en attente de validation de Pierre.
