@@ -24,3 +24,7 @@ src/data/        réglages du site
 src/styles/      CSS global
 public/          fichiers statiques
 ```
+
+## Personnalisation du design
+
+Couleurs, polices, tailles et espacements sont des variables CSS dans `src/styles/tokens.css`. Les composants utilisent les rôles (`--color-link`, `--color-bg-alt`…) : changer une valeur la change partout. Polices auto-hébergées via Fontsource (aucune requête vers Google Fonts).

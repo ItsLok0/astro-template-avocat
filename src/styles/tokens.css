@@ -1,0 +1,50 @@
+/* Design tokens : modifier ici pour changer la palette ou les polices du site. */
+:root {
+  /* Palette (direction C, éditorial sobre) */
+  --color-ink: #111111;
+  --color-stone: #edebe7;
+  --color-accent: #7a1f2b; /* bordeaux */
+  --color-white: #ffffff;
+
+  /* Rôles : les composants utilisent ceux-ci, pas la palette brute */
+  --color-bg: var(--color-white);
+  --color-bg-alt: var(--color-stone);
+  --color-bg-dark: var(--color-ink);
+  --color-text: var(--color-ink);
+  --color-text-muted: #4a4a4a;
+  --color-text-on-dark: var(--color-stone);
+  --color-link: var(--color-accent);
+  --color-border: #c9c5bd;
+  --color-focus: var(--color-accent);
+  --color-focus-on-dark: #f0c9ce;
+
+  /* Polices (auto-hébergées via Fontsource) */
+  --font-heading: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Work Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Échelle typographique */
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --text-2xl: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-3xl: clamp(2.75rem, 1.5rem + 5vw, 5.5rem); /* titre XXL de l'accueil */
+  --leading-body: 1.65;
+  --leading-heading: 1.15;
+
+  /* Espacements */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+
+  /* Mise en page */
+  --container: 72rem;
+  --container-text: 42rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --border-width: 1px;
+  --focus-width: 3px;
+}
