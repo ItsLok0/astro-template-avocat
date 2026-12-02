@@ -37,7 +37,7 @@ Détail et checklists de vérification de chaque PR : `docs/PLAN-PR.md`. Chaque 
 
 ## Avancement
 - [x] Design (PR #2)
-- [ ] PR 1 à 13
+- [ ] PR 1 (ouverte, en relecture) · PR 2 à 13
 
 ## Prochaine action
-PR 1 : init Astro + TypeScript. Modèle : Sonnet, en attente de validation de Pierre.
+PR 1 ouverte (init Astro 7 + TypeScript strict). Pierre coche la checklist, merge, puis on lance PR 2 (design tokens et polices, Sonnet).
