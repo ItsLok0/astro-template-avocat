@@ -43,7 +43,7 @@ Détail et checklists de vérification de chaque PR : `docs/PLAN-PR.md`. Chaque 
 - [x] PR 1 (mergée, #4)
 - [x] PR 2 (mergée, #5)
 - [x] PR 3 (mergée)
-- [x] PR 4 (mergée, #8)
+- [x] PR 4 (mergée, #7)
 - [ ] PR 5 (ouverte, en relecture) · PR 6 à 13
 
 ## Prochaine action
