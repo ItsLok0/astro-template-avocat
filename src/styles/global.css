@@ -21,6 +21,10 @@ html {
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
+  /* Pied de page toujours en bas de la fenêtre, même avec peu de contenu */
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: var(--leading-body);
