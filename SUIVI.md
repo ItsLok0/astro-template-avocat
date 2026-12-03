@@ -44,7 +44,8 @@ Détail et checklists de vérification de chaque PR : `docs/PLAN-PR.md`. Chaque 
 - [x] PR 2 (mergée, #5)
 - [x] PR 3 (mergée)
 - [x] PR 4 (mergée, #7)
-- [ ] PR 5 (ouverte, en relecture) · PR 6 à 13
+- [x] PR 5 (mergée, #8)
+- [ ] PR 6 (ouverte, en relecture) · PR 7 à 13
 
 ## Prochaine action
-PR 5 ouverte : pied de page `src/components/SiteFooter.astro`, en-tête collant, seuil 320 px (CLAUDE.md, docs/PLAN-PR.md). Pierre teste, coche la checklist, merge, puis on lance PR 6 (réglages du site et contenu fictif, Sonnet).
+PR 6 ouverte : réglages du site dans `src/data/site.ts` (lus par layout, en-tête, barre du haut, pied de page ; résumé des horaires généré dans `src/data/hours.ts`). Pierre teste, coche la checklist, merge, puis on lance PR 7 (collections de contenu, Sonnet).

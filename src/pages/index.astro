@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
 ---
 
-<BaseLayout title="Cabinet Varenne" description="Cabinet d’avocats à Lyon : droit de la famille, du travail, des affaires (contenu fictif).">
-  <h1>Cabinet Varenne</h1>
+<BaseLayout title={site.name} description={site.description}>
+  <h1>{site.name}</h1>
   <p>Page de test du layout : <a href="#test">un lien</a>, <a href="#autre">un autre lien</a>.</p>
   <h2>Un titre de niveau 2</h2>
   <p>Texte courant en Work Sans. Contenu fictif.</p>

@@ -1,12 +1,8 @@
 ---
 import { site } from '../data/site';
+import { hoursSummary } from '../data/hours';
 
-const todayHours = (i: number) => {
-  const h = site.hours[i];
-  return h ? h.map(([a, b]) => `${a.replace(':', 'h')}–${b.replace(':', 'h')}`).join(' · ') : 'fermé';
-};
-// Résumé statique (sans JavaScript) : lundi–vendredi si identiques, sinon liste complète.
-const summary = `Lun.–jeu. ${todayHours(1)} · Ven. ${todayHours(5)}`;
+const summary = hoursSummary();
 ---
 
 <div class="topbar" data-hours={JSON.stringify(site.hours)} data-tz={site.timezone}>
@@ -18,7 +14,7 @@ const summary = `Lun.–jeu. ${todayHours(1)} · Ven. ${todayHours(5)}`;
     <p class="topbar__contact">
       <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
       <span aria-hidden="true">·</span>
-      <span>{site.address}</span>
+      <span>{site.addressFull}</span>
     </p>
   </div>
 </div>

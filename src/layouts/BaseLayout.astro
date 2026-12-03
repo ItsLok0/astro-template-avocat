@@ -4,29 +4,29 @@ import SkipLink from '../components/SkipLink.astro';
 import TopBar from '../components/TopBar.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { site } from '../data/site';
 
 interface Props {
   title: string;
   description?: string;
 }
 
-// Provisoire : sera lu depuis le fichier de réglages à la PR 6.
-const siteName = 'Cabinet Varenne';
-const defaultDescription = 'Cabinet d’avocats à Lyon (contenu fictif).';
+const siteName = site.name;
+const defaultDescription = site.description;
 
 const { title, description = defaultDescription } = Astro.props;
 const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang={site.lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content={site.locale} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
