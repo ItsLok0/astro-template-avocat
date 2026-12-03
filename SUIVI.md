@@ -39,7 +39,8 @@ Détail et checklists de vérification de chaque PR : `docs/PLAN-PR.md`. Chaque 
 - [x] Design (PR #2)
 - [x] PR 1 (mergée, #4)
 - [x] PR 2 (mergée, #5)
-- [ ] PR 3 (ouverte, en relecture) · PR 4 à 13
+- [x] PR 3 (mergée)
+- [ ] PR 4 (ouverte, en relecture) · PR 5 à 13
 
 ## Prochaine action
-PR 3 ouverte (layout de base : `src/layouts/BaseLayout.astro`, `src/components/SkipLink.astro`). Pierre coche la checklist, fait `git pull && npm install`, merge, puis on lance PR 4 (barre du haut et en-tête, Sonnet).
+PR 4 ouverte (barre du haut `src/components/TopBar.astro`, en-tête `src/components/SiteHeader.astro`, données provisoires `src/data/site.ts` remplacées à la PR 6). Pierre teste, coche la checklist, merge, puis on lance PR 5 (pied de page et barre mobile, Sonnet).

@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import SkipLink from '../components/SkipLink.astro';
+import TopBar from '../components/TopBar.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 
 interface Props {
   title: string;
@@ -30,12 +32,9 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
   </head>
   <body>
     <SkipLink />
-    <!-- PR 4 : barre du haut (slot "topbar") et en-tête (slot "header") -->
-    <slot name="topbar" />
+    <slot name="topbar"><TopBar /></slot>
     <header class="site-header">
-      <slot name="header">
-        <p class="site-name">{siteName}</p>
-      </slot>
+      <slot name="header"><SiteHeader /></slot>
     </header>
     <main id="contenu" tabindex="-1">
       <slot />
@@ -49,7 +48,17 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
 </html>
 
 <style is:global>
-  .site-header,
+  .site-header {
+    padding-block: var(--space-3) 0;
+    border-bottom: var(--border-width) solid var(--color-ink);
+  }
+
+  .site-header > * {
+    width: min(100% - 2 * var(--gutter), var(--container));
+    margin-inline: auto;
+    padding-bottom: var(--space-2);
+  }
+
   .site-footer {
     width: min(100% - 2 * var(--gutter), var(--container));
     margin-inline: auto;
