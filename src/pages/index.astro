@@ -1,19 +1,10 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cabinet Varenne</title>
-  </head>
-  <body>
-    <main>
-      <h1>Cabinet Varenne</h1>
-      <p>Page de test des styles de base : <a href="#test">un lien</a>, <a href="#autre">un autre lien</a>.</p>
-      <h2>Un titre de niveau 2</h2>
-      <p>Texte courant en Work Sans. Contenu fictif.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout title="Cabinet Varenne" description="Cabinet d’avocats à Lyon : droit de la famille, du travail, des affaires (contenu fictif).">
+  <h1>Cabinet Varenne</h1>
+  <p>Page de test du layout : <a href="#test">un lien</a>, <a href="#autre">un autre lien</a>.</p>
+  <h2>Un titre de niveau 2</h2>
+  <p>Texte courant en Work Sans. Contenu fictif.</p>
+</BaseLayout>

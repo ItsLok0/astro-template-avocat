@@ -38,7 +38,8 @@ Détail et checklists de vérification de chaque PR : `docs/PLAN-PR.md`. Chaque 
 ## Avancement
 - [x] Design (PR #2)
 - [x] PR 1 (mergée, #4)
-- [ ] PR 2 (ouverte, en relecture) · PR 3 à 13
+- [x] PR 2 (mergée, #5)
+- [ ] PR 3 (ouverte, en relecture) · PR 4 à 13
 
 ## Prochaine action
-PR 2 ouverte (design tokens et polices : `src/styles/tokens.css`, `src/styles/global.css`, Fontsource). Pierre coche la checklist, merge, puis on lance PR 3 (layout de base et lien d'évitement, Sonnet).
+PR 3 ouverte (layout de base : `src/layouts/BaseLayout.astro`, `src/components/SkipLink.astro`). Pierre coche la checklist, fait `git pull && npm install`, merge, puis on lance PR 4 (barre du haut et en-tête, Sonnet).
