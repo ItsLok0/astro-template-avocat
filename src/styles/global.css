@@ -17,6 +17,8 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* Ancres et focus ne passent pas sous l'en-tête collant (valeur mise à jour par script) */
+  scroll-padding-top: calc(var(--header-h, 0px) + var(--space-3));
 }
 
 body {
