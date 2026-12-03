@@ -23,6 +23,9 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
           </li>
         ))
       }
+      <li class="nav__cta">
+        <a href={site.appointmentHref}>Rendez-vous</a>
+      </li>
     </ul>
   </nav>
 </div>
@@ -63,6 +66,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     font-weight: 500;
     color: var(--color-text);
     text-decoration: none;
+    overflow-wrap: anywhere;
   }
   .nav ul {
     list-style: none;
@@ -88,6 +92,13 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     text-decoration-thickness: 2px;
     text-underline-offset: 0.5em;
   }
+  .nav .nav__cta a {
+    padding-inline: var(--space-3);
+    border: var(--border-width) solid var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-white);
+  }
+  .nav .nav__cta a:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-white); }
   .menu-toggle {
     padding: var(--space-2) var(--space-3);
     min-height: 2.75rem;
@@ -100,11 +111,16 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   }
 
   @media (max-width: 48rem) {
-    :global(html.js) .nav { width: 100%; }
+    /* padding : l'overflow du menu ne doit pas couper le cadre de focus */
+    :global(html.js) .nav { width: 100%; max-height: calc(100dvh - 8rem); overflow-y: auto; padding: var(--space-1) var(--space-2); }
     :global(html.js) .nav[data-open='false'] { display: none; }
     :global(html.js) .nav ul { flex-direction: column; gap: 0; border-top: var(--border-width) solid var(--color-border); }
     :global(html.js) .nav li + li { border-top: var(--border-width) solid var(--color-border); }
-    :global(html.js) .nav a { display: block; padding-block: var(--space-3); }
+    /* inline-block : le cadre de focus entoure le texte, comme sur grand écran */
+    :global(html.js) .nav li { padding-block: var(--space-2); }
+    :global(html.js) .nav a { display: inline-block; padding-block: var(--space-2); }
+    :global(html.js) .nav .nav__cta { padding-block: var(--space-3); border-top: none; }
+    :global(html.js) .nav .nav__cta a { display: block; text-align: center; }
   }
   @media (min-width: 48.01rem) {
     .menu-toggle { display: none; }

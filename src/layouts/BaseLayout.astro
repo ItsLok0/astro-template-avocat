@@ -3,6 +3,7 @@ import '../styles/global.css';
 import SkipLink from '../components/SkipLink.astro';
 import TopBar from '../components/TopBar.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 interface Props {
   title: string;
@@ -39,11 +40,22 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
     <main id="contenu" tabindex="-1">
       <slot />
     </main>
-    <footer class="site-footer">
-      <slot name="footer">
-        <p>© {siteName} · Contenu fictif</p>
-      </slot>
+    <footer class="site-footer on-dark">
+      <slot name="footer"><SiteFooter /></slot>
     </footer>
+    <script>
+      // Hauteur réelle de l'en-tête collant : sert de marge au défilement (ancres, focus clavier, lien d'évitement).
+      const header = document.querySelector<HTMLElement>('.site-header');
+      if (header) {
+        const root = document.documentElement;
+        const update = () => {
+          const sticky = getComputedStyle(header).position === 'sticky';
+          root.style.setProperty('--header-h', sticky ? `${header.offsetHeight}px` : '0px');
+        };
+        new ResizeObserver(update).observe(header);
+        update();
+      }
+    </script>
   </body>
 </html>
 
@@ -51,6 +63,17 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
   .site-header {
     padding-block: var(--space-3) 0;
     border-bottom: var(--border-width) solid var(--color-ink);
+    background: var(--color-bg);
+  }
+
+  /* En-tête collé en haut. Pas sur les écrans très courts (zoom 400 %, paysage) :
+     un menu ouvert y masquerait le contenu (WCAG 1.4.10). */
+  @media (min-height: 30rem) {
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
   }
 
   .site-header > * {
@@ -60,12 +83,11 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
   }
 
   .site-footer {
-    width: min(100% - 2 * var(--gutter), var(--container));
-    margin-inline: auto;
-    padding-block: var(--space-4);
+    margin-top: var(--space-6);
   }
 
   #contenu {
+    flex: 1 0 auto;
     width: min(100% - 2 * var(--gutter), var(--container));
     margin-inline: auto;
     padding-block: var(--space-5);

@@ -1,0 +1,56 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<div class="footer__inner">
+  <div class="footer__col">
+    <p class="footer__name">{site.name}</p>
+    <address>
+      {site.address}<br />
+      <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+    </address>
+  </div>
+  <nav class="footer__col" aria-label="Plan du site">
+    <ul>
+      {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+    </ul>
+  </nav>
+</div>
+<p class="footer__legal">
+  © {year} {site.name} · Contenu fictif · <a href={site.legal.href}>{site.legal.label}</a>
+</p>
+
+<style>
+  .footer__inner,
+  .footer__legal {
+    width: min(100% - 2 * var(--gutter), var(--container));
+    margin-inline: auto;
+  }
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+    padding-block: var(--space-5) var(--space-4);
+  }
+  .footer__col { min-width: 0; overflow-wrap: anywhere; }
+  .footer__name {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    margin: 0 0 var(--space-2);
+  }
+  address { font-style: normal; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+  .footer__legal {
+    margin: 0;
+    padding-block: var(--space-3);
+    border-top: var(--border-width) solid #444;
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+  }
+</style>

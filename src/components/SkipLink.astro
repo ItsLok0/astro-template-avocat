@@ -10,20 +10,38 @@ const { target = '#contenu', label = 'Aller au contenu' } = Astro.props;
 <a class="skip-link" href={target}>{label}</a>
 
 <style>
+  /* Masqué visuellement tant qu'il n'a pas le focus (reste lu par les lecteurs d'écran). */
   .skip-link {
     position: absolute;
-    top: var(--space-2);
-    left: var(--space-2);
-    z-index: 100;
-    padding: var(--space-2) var(--space-3);
-    background: var(--color-ink);
-    color: var(--color-white);
-    text-decoration: none;
-    font-weight: 500;
-    transform: translateY(-200%);
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
+  /* Au focus : bandeau pleine largeur EN HAUT, dans le flux, qui pousse la page vers le bas.
+     Il ne recouvre donc rien (avant : il masquait seulement une partie de la barre du haut). */
   .skip-link:focus {
-    transform: none;
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: var(--space-3) var(--gutter);
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    background: var(--color-accent);
+    color: var(--color-white);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: underline;
+  }
+  .skip-link:focus-visible {
+    outline: var(--focus-width) solid var(--color-ink);
+    outline-offset: -6px;
   }
 </style>

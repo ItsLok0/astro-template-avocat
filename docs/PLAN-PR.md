@@ -30,14 +30,17 @@ Barre infos (horaires, « Ouvert aujourd'hui », téléphone, adresse), en-tête
 - [ ] Rendu conforme à la variante 5 sur grand écran
 - [ ] « Ouvert aujourd'hui » change selon le jour (test en changeant les horaires)
 - [ ] Navigation entière au clavier
-- [ ] Rendu correct à 375 px (menu mobile utilisable)
+- [ ] Rendu correct à 320 px, sans défilement horizontal (menu mobile utilisable)
 Ensuite : PR 5.
 
-## PR 5 · Pied de page et barre mobile (Sonnet)
-Pied de page, barre Appeler / Rendez-vous collée en bas sur mobile.
-- [ ] Barre visible sur mobile seulement
-- [ ] Elle ne masque pas le bas du contenu
-- [ ] Le lien tel: ouvre l'appel sur téléphone
+## PR 5 · Pied de page et en-tête collant (Sonnet)
+Pied de page toujours en bas de la fenêtre ; en-tête (logo, menu, bouton Rendez-vous) collé en haut sur toutes les tailles ; la barre d'infos défile normalement. Pas de barre mobile en bas (décision du 03/12).
+- [ ] L'en-tête reste visible en haut quand on scrolle (grand écran et mobile)
+- [ ] Lien d'évitement : au chargement, Tab, puis Entrée sur « Aller au contenu » ; le début du contenu est visible sous l'en-tête, pas caché derrière
+- [ ] Menu burger ouvert : Tab entre les liens, le focus est un cadre autour du texte (comme sur grand écran), pas deux barres
+- [ ] Le pied de page est collé en bas de la fenêtre même avec peu de contenu
+- [ ] Rendu correct à 320 px, sans défilement horizontal, menu ouvert utilisable
+- [ ] Pied de page : liens, adresse et téléphone lisibles, navigation au clavier
 Ensuite : PR 6.
 
 ## PR 6 · Réglages du site et contenu fictif (Sonnet)
