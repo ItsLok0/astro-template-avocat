@@ -17,6 +17,8 @@ export const site = {
     null,
   ] as (Plage[] | null)[],
   timezone: 'Europe/Paris',
+  appointmentHref: '/contact/',
+  legal: { label: 'Mentions légales', href: '/mentions-legales/' },
   nav: [
     { label: 'Accueil', href: '/' },
     { label: 'Cabinet', href: '/cabinet/' },

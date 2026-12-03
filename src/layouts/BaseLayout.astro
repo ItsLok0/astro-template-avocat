@@ -3,6 +3,8 @@ import '../styles/global.css';
 import SkipLink from '../components/SkipLink.astro';
 import TopBar from '../components/TopBar.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileBar from '../components/MobileBar.astro';
 
 interface Props {
   title: string;
@@ -39,11 +41,10 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
     <main id="contenu" tabindex="-1">
       <slot />
     </main>
-    <footer class="site-footer">
-      <slot name="footer">
-        <p>© {siteName} · Contenu fictif</p>
-      </slot>
+    <footer class="site-footer on-dark">
+      <slot name="footer"><SiteFooter /></slot>
     </footer>
+    <slot name="mobilebar"><MobileBar /></slot>
   </body>
 </html>
 
@@ -60,9 +61,7 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
   }
 
   .site-footer {
-    width: min(100% - 2 * var(--gutter), var(--container));
-    margin-inline: auto;
-    padding-block: var(--space-4);
+    margin-top: var(--space-6);
   }
 
   #contenu {

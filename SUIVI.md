@@ -11,6 +11,9 @@
   - Contenu fictif : Cabinet Varenne, Lyon.
 - Polices auto-hébergées (Fontsource), couleurs en variables CSS pour changer de palette facilement.
 
+- 03/12/2026 : **largeur minimale = 320 px** (RGAA 10.11 / WCAG 1.4.10), et non 375 px. Inscrit dans CLAUDE.md ; la PR 4 parlait à tort de 375 px.
+- 03/12/2026 : barre mobile « Appeler / Rendez-vous » = `position: sticky` en dernier élément du body (ne masque jamais le contenu, repasse en flux normal si l'écran est très court ou zoomé à 400 %).
+
 ## Directions écartées
 - A. Classique institutionnel (bleu nuit / ivoire / or ; Playfair Display + Source Sans 3).
 - B. Moderne chaleureux (vert sapin / blanc cassé / terracotta ; Fraunces + Inter).
@@ -40,7 +43,8 @@ Détail et checklists de vérification de chaque PR : `docs/PLAN-PR.md`. Chaque 
 - [x] PR 1 (mergée, #4)
 - [x] PR 2 (mergée, #5)
 - [x] PR 3 (mergée)
-- [ ] PR 4 (ouverte, en relecture) · PR 5 à 13
+- [x] PR 4 (mergée, #8)
+- [ ] PR 5 (ouverte, en relecture) · PR 6 à 13
 
 ## Prochaine action
-PR 4 ouverte (barre du haut `src/components/TopBar.astro`, en-tête `src/components/SiteHeader.astro`, données provisoires `src/data/site.ts` remplacées à la PR 6). Pierre teste, coche la checklist, merge, puis on lance PR 5 (pied de page et barre mobile, Sonnet).
+PR 5 ouverte : pied de page `src/components/SiteFooter.astro`, barre mobile `src/components/MobileBar.astro`, seuil 320 px (CLAUDE.md, docs/PLAN-PR.md). Pierre teste, coche la checklist, merge, puis on lance PR 6 (réglages du site et contenu fictif, Sonnet).
