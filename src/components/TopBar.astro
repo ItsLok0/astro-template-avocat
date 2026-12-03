@@ -1,0 +1,71 @@
+---
+import { site, jours } from '../data/site';
+
+const todayHours = (i: number) => {
+  const h = site.hours[i];
+  return h ? h.map(([a, b]) => `${a.replace(':', 'h')}–${b.replace(':', 'h')}`).join(' · ') : 'fermé';
+};
+// Résumé statique (sans JavaScript) : lundi–vendredi si identiques, sinon liste complète.
+const summary = `Lun.–jeu. ${todayHours(1)} · Ven. ${todayHours(5)}`;
+---
+
+<div class="topbar" data-hours={JSON.stringify(site.hours)} data-tz={site.timezone}>
+  <div class="topbar__inner">
+    <p class="topbar__hours">
+      <span>{summary}</span>
+      <span class="topbar__open" data-open-today hidden></span>
+    </p>
+    <p class="topbar__contact">
+      <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+      <span aria-hidden="true">·</span>
+      <span>{site.address}</span>
+    </p>
+  </div>
+</div>
+
+<script>
+  // « Ouvert aujourd'hui » : calculé dans le navigateur selon le jour (fuseau du cabinet).
+  const bar = document.querySelector<HTMLElement>('.topbar');
+  const badge = bar?.querySelector<HTMLElement>('[data-open-today]');
+  if (bar && badge) {
+    const hours = JSON.parse(bar.dataset.hours ?? '[]') as ([string, string][] | null)[];
+    const tz = bar.dataset.tz ?? 'Europe/Paris';
+    const dayName = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: tz }).format(new Date());
+    const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(dayName);
+    if (hours[day]?.length) {
+      badge.textContent = 'Ouvert aujourd’hui';
+      badge.hidden = false;
+    } else {
+      badge.textContent = 'Fermé aujourd’hui';
+      badge.hidden = false;
+      badge.dataset.closed = '';
+    }
+  }
+</script>
+
+<style>
+  .topbar {
+    background: var(--color-bg-dark);
+    color: var(--color-text-on-dark);
+    font-size: var(--text-sm);
+  }
+  .topbar__inner {
+    width: min(100% - 2 * var(--gutter), var(--container));
+    margin-inline: auto;
+    padding-block: var(--space-2);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+  }
+  .topbar p { margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
+  .topbar a { color: inherit; }
+  .topbar :focus-visible { outline-color: var(--color-focus-on-dark); }
+  .topbar__open { font-weight: 600; }
+  .topbar__open::before { content: '● '; color: #8fd19e; }
+  .topbar__open[data-closed]::before { color: #f0c9ce; }
+  @media (max-width: 40rem) {
+    .topbar__contact span:last-child { display: none; }
+    .topbar__contact span[aria-hidden] { display: none; }
+  }
+</style>
