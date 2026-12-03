@@ -36,7 +36,8 @@ Ensuite : PR 5.
 ## PR 5 · Pied de page et en-tête collant (Sonnet)
 Pied de page toujours en bas de la fenêtre ; en-tête (logo, menu, bouton Rendez-vous) collé en haut sur toutes les tailles ; la barre d'infos défile normalement. Pas de barre mobile en bas (décision du 03/12).
 - [ ] L'en-tête reste visible en haut quand on scrolle (grand écran et mobile)
-- [ ] Un clic sur une ancre ou le lien d'évitement ne cache pas la cible sous l'en-tête
+- [ ] Lien d'évitement : au chargement, Tab, puis Entrée sur « Aller au contenu » ; le début du contenu est visible sous l'en-tête, pas caché derrière
+- [ ] Menu burger ouvert : Tab entre les liens, le focus est un cadre autour du texte (comme sur grand écran), pas deux barres
 - [ ] Le pied de page est collé en bas de la fenêtre même avec peu de contenu
 - [ ] Rendu correct à 320 px, sans défilement horizontal, menu ouvert utilisable
 - [ ] Pied de page : liens, adresse et téléphone lisibles, navigation au clavier
