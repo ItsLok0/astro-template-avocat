@@ -45,7 +45,15 @@ Détail et checklists de vérification de chaque PR : `docs/PLAN-PR.md`. Chaque 
 - [x] PR 3 (mergée)
 - [x] PR 4 (mergée, #7)
 - [x] PR 5 (mergée, #8)
-- [ ] PR 6 (ouverte, en relecture) · PR 7 à 13
+- [x] PR 6 (mergée, #9)
+- [ ] PR 7 (ouverte, en relecture) · PR 8 à 13
+
+## Collections de contenu (PR 7)
+- Définies dans `src/content.config.ts` (loader `glob`, schémas Zod via `astro/zod`).
+- `domaines` : 6 fichiers Markdown dans `src/content/domaines/` (title, summary ≤ 200 car., order, questions[]).
+- `honoraires` : 3 fichiers JSON dans `src/content/honoraires/` (title, price en texte libre, description, includes[], order).
+- `equipe` : 3 fichiers Markdown dans `src/content/equipe/` (name, role, specialties[], order). Pas de photo pour l'instant (à voir PR 10 / 12).
+- Un fichier = une entrée ; tri par `order`. Aucune page ne les affiche encore (PR 8 et suivantes).
 
 ## Prochaine action
-PR 6 ouverte : réglages du site dans `src/data/site.ts` (lus par layout, en-tête, barre du haut, pied de page ; résumé des horaires généré dans `src/data/hours.ts`). Pierre teste, coche la checklist, merge, puis on lance PR 7 (collections de contenu, Sonnet).
+PR 7 ouverte : collections `domaines` (6), `honoraires` (3), `equipe` (3), contenu fictif. Pierre teste, coche la checklist, merge, puis on lance PR 8 (accueil, partie haute, Sonnet).
