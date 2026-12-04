@@ -1,0 +1,7 @@
+{
+  "title": "Honoraires au temps passé",
+  "price": "150 € HT / heure",
+  "description": "Facturation du temps réellement consacré à votre dossier (tarif fictif).",
+  "includes": ["Compte rendu régulier", "Facture détaillée"],
+  "order": 2
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Forfait",
+  "price": "Sur devis",
+  "description": "Un prix fixé à l’avance pour les dossiers dont le périmètre est connu (tarif fictif).",
+  "includes": ["Convention d’honoraires écrite", "Aucun dépassement sans accord"],
+  "order": 3
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Première consultation",
+  "price": "60 € TTC",
+  "description": "Un rendez-vous de 45 minutes pour faire le point sur votre situation (tarif fictif).",
+  "includes": ["Analyse de votre dossier", "Premières pistes d’action", "Estimation des coûts"],
+  "order": 1
+}
